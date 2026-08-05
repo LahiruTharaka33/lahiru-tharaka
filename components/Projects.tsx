@@ -16,6 +16,51 @@ import { cn } from "@/lib/utils";
 // Reordered to put Greenhouse in the middle (Index 1) for visual centering of 3 items
 const projects = [
   {
+    title: "Intelligent Travel Planner",
+    description:
+      "AI Workflow Automation (Multi-Agent): Intent-routed multi-agent system with LangGraph that dispatches user queries to specialized agents (General QA, Hotel, Flight) via MCP servers and a streaming Gradio chat interface.",
+    tags: ["Python", "FastAPI", "LangChain", "LangGraph", "MCP", "Gradio"],
+    image:
+      "https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=800&q=80",
+    links: { demo: "#", github: "#" },
+    hasCaseStudy: true,
+    details: {
+      headline: "✈️ What if your travel assistant actually understood you?",
+      story: [
+        "The Intelligent Travel Planner is a production-grade, multi-agent AI system designed to handle the full complexity of travel queries — from open-ended questions to hotel and flight bookings — all within a single, seamless chat interface.",
+        "**The Problem with Single-Agent LLMs**",
+        "Most AI chatbots route every query through one monolithic model. This creates bottlenecks, degrades accuracy, and makes it nearly impossible to swap out third-party services without breaking everything.",
+        "We needed a smarter architecture.",
+        "**Intent-Routed Multi-Agent Workflow**",
+        "• Architected a LangGraph-powered workflow that classifies user intent and dispatches queries to the right specialist agent",
+        "• General QA Agent — for open travel questions",
+        "• Hotel Agent — for accommodation search and booking",
+        "• Flight Agent — for route search and ticket availability",
+        "This dramatically improved query accuracy and routing efficiency.",
+        "**Decoupled via MCP (Model Context Protocol)**",
+        "• Designed and deployed MCP servers that expose standardized tools to each agent",
+        "• Agents never talk directly to third-party APIs — they go through MCP",
+        "• This means new AI services can be plugged in without modifying agent logic",
+        "**FastAPI as the Backbone**",
+        "• Orchestrated all inter-agent communication and data processing through FastAPI",
+        "• Enabled responsive, real-time async automation with minimal latency",
+        "**Streaming Gradio Chat Interface**",
+        "• Built a streaming Gradio UI with real-time agent-activity indicators",
+        "• Users can see which agent is working — increasing transparency and trust",
+        "**Graceful Degradation**",
+        "✅ When third-party APIs fail, the system degrades gracefully — never a hard crash",
+        "✅ Users always get a response, even during external service outages",
+        "This project sits at the cutting edge of agentic AI — combining orchestration, protocol design, and resilient engineering into a real-world travel automation platform.",
+      ],
+      gallery: [
+        "https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=800&q=80",
+        "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=800&q=80",
+        "https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=800&q=80",
+        "https://images.unsplash.com/photo-1530521954074-e64f6810b32d?w=800&q=80",
+      ],
+    },
+  },
+  {
     title: "Voice & Face Controlled Browser",
     description:
       "University Final Year Project: A browser for differently-abled individuals using face detection for cursor control and voice commands.",
@@ -89,7 +134,7 @@ const projects = [
 ];
 
 export default function Projects() {
-  const [currentIndex, setCurrentIndex] = useState(1); // Start with Greenhouse (Index 1)
+  const [currentIndex, setCurrentIndex] = useState(0); // Start with Intelligent Travel Planner (Index 0)
   const [selectedProject, setSelectedProject] = useState<
     (typeof projects)[0] | null
   >(null);
